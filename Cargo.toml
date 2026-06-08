@@ -1,0 +1,23 @@
+[package]
+name = "octopus_os"
+version = "0.1.0"
+authors = ["Samir"]
+edition = "2021"
+
+[dependencies]
+x86_64 = "0.14.10"
+lazy_static = { version = "1.4.0", features = ["spin_no_std"] }
+bootloader = "0.9.34"
+rlibc = "1.0.0"
+pic8259 = "0.10.1"
+spin = "0.9.8"
+volatile = "0.2.6"
+pc-keyboard = "0.7.0"
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
+[package.metadata.bootimage]
+test-success-exit-code = 33
